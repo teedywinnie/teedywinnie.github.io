@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengnan's Exploration Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Parchment texture overlay -->
+    <div class="parchment-overlay"></div>
+
+    <!-- Background constellation chart texture -->
+    <svg class="chart-bg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="chart-lines" fill="none" stroke="currentColor" stroke-width="0.4">
+            <!-- constellation-like chart lines -->
+            <line x1="50" y1="80" x2="180" y2="140"/>
+            <line x1="180" y1="140" x2="220" y2="90"/>
+            <line x1="180" y1="140" x2="160" y2="220"/>
+            <line x1="160" y1="220" x2="280" y2="260"/>
+            <line x1="280" y1="260" x2="340" y2="180"/>
+            <line x1="340" y1="180" x2="420" y2="200"/>
+            <line x1="420" y1="200" x2="480" y2="120"/>
+            <line x1="480" y1="120" x2="580" y2="160"/>
+            <line x1="580" y1="160" x2="620" y2="100"/>
+            <line x1="580" y1="160" x2="560" y2="240"/>
+            <line x1="560" y1="240" x2="680" y2="280"/>
+            <line x1="680" y1="280" x2="720" y2="220"/>
+
+            <!-- small stars/dots -->
+            <circle cx="50" cy="80" r="1.2"/>
+            <circle cx="180" cy="140" r="1.5"/>
+            <circle cx="220" cy="90" r="1"/>
+            <circle cx="160" cy="220" r="1.2"/>
+            <circle cx="280" cy="260" r="1.5"/>
+            <circle cx="340" cy="180" r="1"/>
+            <circle cx="420" cy="200" r="1.3"/>
+            <circle cx="480" cy="120" r="1"/>
+            <circle cx="580" cy="160" r="1.5"/>
+            <circle cx="620" cy="100" r="1.2"/>
+            <circle cx="560" cy="240" r="1"/>
+            <circle cx="680" cy="280" r="1.3"/>
+            <circle cx="720" cy="220" r="1"/>
+
+            <!-- arc like old map border -->
+            <path d="M 40,40 Q 400,80 760,40" stroke-width="0.5"/>
+            <path d="M 40,560 Q 400,520 760,560" stroke-width="0.5"/>
+        </g>
+    </svg>
+
+    <!-- Complex decorative compass rose -->
+    <svg class="compass-rose top-right" viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+            <path id="compassArc" d="M 150,30 A 120,120 0 0,1 270,150" fill="none"/>
+        </defs>
+        <g class="compass-lines" fill="none" stroke="currentColor" stroke-width="0.7">
+            <!-- Outer decorative rings -->
+            <circle cx="150" cy="150" r="145" stroke-width="1"/>
+            <circle cx="150" cy="150" r="138" stroke-width="0.4" stroke-dasharray="4,3"/>
+            <circle cx="150" cy="150" r="128" stroke-width="0.5"/>
+            <circle cx="150" cy="150" r="120" stroke-width="0.3"/>
+            <circle cx="150" cy="150" r="110" stroke-width="0.4"/>
+            <circle cx="150" cy="150" r="100" stroke-width="0.25" stroke-dasharray="2,2"/>
+            <circle cx="150" cy="150" r="92" stroke-width="0.5"/>
+            <circle cx="150" cy="150" r="82" stroke-width="0.3"/>
+            <circle cx="150" cy="150" r="72" stroke-width="0.4"/>
+            <circle cx="150" cy="150" r="62" stroke-width="0.25"/>
+            <circle cx="150" cy="150" r="54" stroke-width="0.5"/>
+            <circle cx="150" cy="150" r="44" stroke-width="0.3"/>
+            <circle cx="150" cy="150" r="36" stroke-width="0.4"/>
+            <circle cx="150" cy="150" r="26" stroke-width="0.5"/>
+            <circle cx="150" cy="150" r="18" stroke-width="0.7"/>
+            <circle cx="150" cy="150" r="10" stroke-width="0.9"/>
+
+            <!-- Cardinal cross -->
+            <line x1="150" y1="5" x2="150" y2="295" stroke-width="0.8"/>
+            <line x1="5" y1="150" x2="295" y2="150" stroke-width="0.8"/>
+
+            <!-- Intercardinal lines -->
+            <line x1="38" y1="38" x2="262" y2="262" stroke-width="0.5"/>
+            <line x1="262" y1="38" x2="38" y2="262" stroke-width="0.5"/>
+
+            <!-- Subdivision lines at 22.5° -->
+            <line x1="150" y1="5" x2="150" y2="295" transform="rotate(22.5,150,150)" stroke-width="0.3"/>
+            <line x1="150" y1="5" x2="150" y2="295" transform="rotate(67.5,150,150)" stroke-width="0.3"/>
+            <line x1="150" y1="5" x2="150" y2="295" transform="rotate(112.5,150,150)" stroke-width="0.3"/>
+            <line x1="150" y1="5" x2="150" y2="295" transform="rotate(157.5,150,150)" stroke-width="0.3"/>
+
+            <!-- Ornate directional petals (NORTH) -->
+            <polygon points="150,8 154,55 150,65 146,55" stroke-width="0.7"/>
+            <polygon points="150,8 158,45 150,55 142,45" stroke-width="0.3"/>
+
+            <!-- EAST -->
+            <polygon points="292,150 245,154 235,150 245,146" stroke-width="0.7"/>
+            <polygon points="292,150 255,158 245,150 255,142" stroke-width="0.3"/>
+
+            <!-- SOUTH -->
+            <polygon points="150,292 146,245 150,235 154,245" stroke-width="0.7"/>
+            <polygon points="150,292 142,255 150,245 158,255" stroke-width="0.3"/>
+
+            <!-- WEST -->
+            <polygon points="8,150 55,146 65,150 55,154" stroke-width="0.7"/>
+            <polygon points="8,150 45,142 55,150 45,158" stroke-width="0.3"/>
+
+            <!-- Inner geometric star -->
+            <polygon points="150,95 160,130 195,130 168,152 178,187 150,165 122,187 132,152 105,130 140,130" stroke-width="0.5"/>
+
+            <!-- Crosshatch detail in inner ring -->
+            <line x1="150" y1="115" x2="150" y2="185" stroke-width="0.25"/>
+            <line x1="115" y1="150" x2="185" y2="150" stroke-width="0.25"/>
+            <line x1="128" y1="128" x2="172" y2="172" stroke-width="0.25"/>
+            <line x1="172" y1="128" x2="128" y2="172" stroke-width="0.25"/>
+
+            <!-- Decorative arc segments between outer rings -->
+            <path d="M 150,25 A 125,125 0 0,1 275,150" stroke-width="0.3"/>
+            <path d="M 275,150 A 125,125 0 0,1 150,275" stroke-width="0.3"/>
+            <path d="M 150,275 A 125,125 0 0,1 25,150" stroke-width="0.3"/>
+            <path d="M 25,150 A 125,125 0 0,1 150,25" stroke-width="0.3"/>
+
+            <!-- Small tick marks on 128 ring -->
+            <g stroke-width="0.3">
+                <line x1="150" y1="22" x2="150" y2="28"/>
+                <line x1="278" y1="150" x2="272" y2="150"/>
+                <line x1="150" y1="278" x2="150" y2="272"/>
+                <line x1="22" y1="150" x2="28" y2="150"/>
+                <line x1="213" y1="55" x2="209" y2="59"/>
+                <line x1="245" y1="87" x2="241" y2="91"/>
+                <line x1="245" y1="213" x2="241" y2="209"/>
+                <line x1="213" y1="245" x2="209" y2="241"/>
+                <line x1="87" y1="245" x2="91" y2="241"/>
+                <line x1="55" y1="213" x2="59" y2="209"/>
+                <line x1="55" y1="87" x2="59" y2="91"/>
+                <line x1="87" y1="55" x2="91" y2="59"/>
+            </g>
+
+            <!-- Fleur-de-lis like ornaments at midpoints -->
+            <g stroke-width="0.4">
+                <path d="M 150,75 Q 155,85 150,95 Q 145,85 150,75"/>
+                <path d="M 225,150 Q 215,155 225,160 Q 235,155 225,150"/>
+                <path d="M 150,225 Q 145,215 150,205 Q 155,215 150,225"/>
+                <path d="M 75,150 Q 85,145 75,140 Q 65,145 75,150"/>
+            </g>
+
+            <!-- Tiny decorative dots around the inner circle -->
+            <g fill="currentColor" stroke="none">
+                <circle cx="150" cy="132" r="1.2"/>
+                <circle cx="168" cy="150" r="1.2"/>
+                <circle cx="150" cy="168" r="1.2"/>
+                <circle cx="132" cy="150" r="1.2"/>
+                <circle cx="162" cy="138" r="0.8"/>
+                <circle cx="162" cy="162" r="0.8"/>
+                <circle cx="138" cy="162" r="0.8"/>
+                <circle cx="138" cy="138" r="0.8"/>
+            </g>
+
+            <!-- Curved text paths -->
+            <g font-family="Cinzel, serif" font-size="7" letter-spacing="3" fill="currentColor" stroke="none" opacity="0.6">
+                <text>
+                    <textPath href="#compassArc" startOffset="50%" text-anchor="middle">VENTUS MARE TERRA IGNIS</textPath>
+                </text>
+            </g>
+        </g>
+    </svg>
+
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <svg class="ship-icon" viewBox="0 0 60 60" aria-hidden="true">
+                <path d="M10,45 Q15,50 30,48 Q45,46 50,42 L48,38 Q35,42 20,40 L18,35 L15,35 L16,40 Q12,39 10,45 Z" fill="currentColor"/>
+                <path d="M25,38 L25,15 M25,15 L45,25 L25,25 M25,20 L40,27 L25,27" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="28" y1="10" x2="28" y2="38" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Mengnan's Exploration Lab</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about" class="nav-link active" data-section="about">About Me</a></li>
+            <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+            <li><a href="#inspiration" class="nav-link" data-section="inspiration">Inspiration</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <!-- About Me Section -->
+        <section id="about" class="section active">
+            <header class="section-header">
+                <h1 class="section-title">My Stories &amp; Footprints</h1>
+                <div class="ornament-line"></div>
+            </header>
+
+            <div class="about-grid">
+                <div class="about-intro manuscript-block">
+                    <p class="drop-cap">I craft investment narratives for frontier tech, from pre-IPO unicorn to listed giants. I thrive in the "Turbulence"—defining and anchoring capital market perceptions through hyper-growth, regulatory shifts, and structural pivots. I don't just tell stories; I build the frameworks that turn market chaos into investment conviction.</p>
+                    <p>Think of me as the Jared Dunn (the character in drama series <em>Silicon Valley</em>) for next-gen AI: the high-reliability node at the intersection of tech, finance, and strategy, bridging the gap between visionary code and capital conviction.</p>
+                    <div class="signature">— Mengnan</div>
+                </div>
+
+                <div class="tarot-area">
+                    <h2 class="tarot-title">My Random Tarot</h2>
+                    <p class="tarot-subtitle">Which one calls to you today?</p>
+
+                    <div class="tarot-stage">
+                        <div class="tarot-card" id="tarotCard">
+                            <div class="tarot-face tarot-back">
+                                <svg viewBox="0 0 280 420" aria-hidden="true">
+                                    <rect x="15" y="15" width="250" height="390" fill="none" stroke="currentColor" stroke-width="1.5" rx="3"/>
+                                    <circle cx="140" cy="180" r="70" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                                    <line x1="140" y1="110" x2="140" y2="250"/>
+                                    <line x1="70" y1="180" x2="210" y2="180"/>
+                                    <line x1="90" y1="130" x2="190" y2="230"/>
+                                    <line x1="190" y1="130" x2="90" y2="230"/>
+                                    <circle cx="140" cy="180" r="22" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                                    <text x="140" y="300" text-anchor="middle" class="card-back-text">?</text>
+                                </svg>
+                            </div>
+                            <div class="tarot-face tarot-front">
+                                <div class="tarot-content" id="tarotContent">
+                                    <div class="tarot-card-full">
+                                        <div class="tarot-illustration-area">
+                                            <svg viewBox="0 0 200 280" class="tarot-illustration">
+                                                <circle cx="100" cy="140" r="40" fill="none" stroke="currentColor" stroke-width="1"/>
+                                                <path d="M100 100 L100 180 M60 140 L140 140" fill="none" stroke="currentColor" stroke-width="1"/>
+                                            </svg>
+                                        </div>
+                                        <div class="tarot-card-header">
+                                            <h3 class="tarot-name">Your Card</h3>
+                                        </div>
+                                        <div class="tarot-meaning">Click to draw and reveal...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="draw-button" id="drawButton">Draw Card</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <span class="contact-text">Connect via</span>
+                <a href="mailto:mengnan.gao@outlook.com" class="email-link" aria-label="Send email" title="mengnan.gao@outlook.com">
+                    <svg class="email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <path d="M2 5l10 7 10-7"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <header class="section-header">
+                <h1 class="section-title">Gallery</h1>
+                <div class="ornament-line"></div>
+                <p class="section-subtitle">Artifacts from the lab: writings, tools, and experiments.</p>
+            </header>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Essay -->
+                <article class="gallery-item manuscript-block">
+                    <div class="item-type">Essay</div>
+                    <h3 class="item-title">Personal Novel</h3>
+                    <p class="item-desc">Coming soon.</p>
+                    <span class="item-link" style="opacity: 0.5; cursor: not-allowed;">Read →</span>
+                </article>
+
+                <!-- Tools -->
+                <article class="gallery-item manuscript-block tool-item">
+                    <div class="item-type">Tool</div>
+                    <h3 class="item-title">GRE Vocabulary Learning Through Stories</h3>
+                    <p class="item-desc">click <a href="https://wordcanvas-web-440391524878.us-west1.run.app/" target="_blank" style="text-decoration: underline; color: var(--ink-primary);">WordCanvas</a> to access</p>
+                    <a class="item-link" href="https://wordcanvas-web-440391524878.us-west1.run.app/" target="_blank">Open →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Inspiration Section -->
+        <section id="inspiration" class="section">
+            <header class="section-header">
+                <h1 class="section-title">Inspiration</h1>
+                <div class="ornament-line"></div>
+                <p class="section-subtitle">A moment captured.</p>
+            </header>
+
+            <div class="inspiration-board reading-cards" id="notesBoard">
+                <!-- Jan 2 Card -->
+                <div class="reading-card" data-date="2026-01-02" style="--rotate: 1deg;">
+                    <div class="reading-date">
+                        <span class="date-number">2</span>
+                        <span class="date-month">JANUARY 2026</span>
+                        <span class="date-weekday">FRIDAY</span>
+                    </div>
+
+                    <div class="reading-divider"></div>
+
+                    <div class="reading-pathway">
+                        <p class="pathway-intro">My thought on deep listening:</p>
+                        <p class="pathway-steps">
+                            Deep listening is immensely energy- and heart-consuming, while AI can do it tirelessly and exceptionally well.
+                        </p>
+                    </div>
+
+                    <div class="reading-quote">
+                        <span class="quote-mark">"</span>
+                        <blockquote>
+                            Deep listening is the ultimate act of respect, but it requires that you set aside your own self-concerns to fully inhabit the other person's reality.
+                        </blockquote>
+                    </div>
+
+                    <div class="reading-source">
+                        <span class="book-title">HOW TO KNOW A PERSON</span>
+                        <span class="book-author">DAVID BROOKS</span>
+                    </div>
+
+                    <div class="reading-footer">
+                        INSPIRED BY MY READING COLLECTION
+                    </div>
+                </div>
+
+                <!-- April 8 Card -->
+                <div class="reading-card" data-date="2026-04-08" style="--rotate: -0.5deg;">
+                    <div class="reading-date">
+                        <span class="date-number">8</span>
+                        <span class="date-month">APRIL 2026</span>
+                        <span class="date-weekday">WEDNESDAY</span>
+                    </div>
+
+                    <div class="reading-divider"></div>
+
+                    <div class="reading-pathway">
+                        <p class="pathway-intro">Evolution of pathway to understanding the world:</p>
+                        <p class="pathway-steps">
+                            <em>Rituals</em> → <em>Mechanism</em> → <em>Modeling</em>
+                        </p>
+                    </div>
+
+                    <div class="reading-quote">
+                        <span class="quote-mark">"</span>
+                        <blockquote>
+                            In a world that is inherently chaotic,<br>
+                            the human mind seeks pattern and order.
+                        </blockquote>
+                    </div>
+
+                    <div class="reading-source">
+                        <span class="book-title">EMERGENCE</span>
+                        <span class="book-author">JOHN H. HOLLAND</span>
+                    </div>
+
+                    <div class="reading-footer">
+                        INSPIRED BY MY READING COLLECTION
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-ornament">✦</div>
+        <p>Mengnan's Exploration Lab · Est. in the space between disciplines</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

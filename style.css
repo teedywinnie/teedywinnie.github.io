@@ -1,0 +1,1535 @@
+/* ============================================
+   Mengnan's Exploration Lab
+   Weathered Manuscript with Organic Texture
+   ============================================ */
+
+:root {
+    --paper-base: #e2d0a0;
+    --paper-light: #f5ecd5;
+    --paper-shadow: #bfa870;
+    /* Deep brown ink */
+    --ink-primary: #3d2b1f;
+    --ink-secondary: #3d2b1f;
+    --accent-gold: #87652a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   BACKGROUND — Multi-layer Uneven Parchment
+   ============================================ */
+
+body {
+    font-family: 'Crimson Text', Georgia, serif;
+    color: var(--ink-primary);
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    font-size: 18px;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background-image: url('DV2.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Paper fiber texture overlay — directional, clearly tactile */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.22;
+    /* Combine directional fiber noise with very faint horizontal grain lines */
+    background-image:
+        repeating-linear-gradient(
+            91deg,
+            transparent 0,
+            transparent 2px,
+            rgba(72, 50, 18, 0.028) 2px,
+            rgba(72, 50, 18, 0.028) 3px
+        ),
+        repeating-linear-gradient(
+            178deg,
+            transparent 0,
+            transparent 5px,
+            rgba(72, 50, 18, 0.014) 5px,
+            rgba(72, 50, 18, 0.014) 6px
+        ),
+        url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04%200.45' numOctaves='6' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+}
+
+/* Foxing spots — more visible, varied sizes, warmer tones */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 1;
+    background-image:
+        /* Larger irregular tide-stain blobs */
+        radial-gradient(ellipse 38px 22px at 8%  12%, rgba(138, 105, 48, 0.18) 0%, transparent 100%),
+        radial-gradient(ellipse 26px 18px at 23% 88%, rgba(128, 96, 42, 0.16) 0%, transparent 100%),
+        radial-gradient(ellipse 32px 20px at 67% 15%, rgba(132, 100, 44, 0.17) 0%, transparent 100%),
+        radial-gradient(ellipse 44px 28px at 89% 45%, rgba(140, 108, 50, 0.14) 0%, transparent 100%),
+        radial-gradient(ellipse 20px 16px at 42% 35%, rgba(130, 98, 44, 0.15) 0%, transparent 100%),
+        radial-gradient(ellipse 36px 24px at 76% 72%, rgba(122, 92, 38, 0.13) 0%, transparent 100%),
+        radial-gradient(ellipse 28px 18px at 15% 55%, rgba(134, 102, 46, 0.14) 0%, transparent 100%),
+        radial-gradient(ellipse 48px 30px at 92% 82%, rgba(142, 110, 52, 0.16) 0%, transparent 100%),
+        radial-gradient(ellipse 22px 14px at 35% 78%, rgba(126, 96, 40, 0.12) 0%, transparent 100%),
+        radial-gradient(ellipse 30px 20px at 58% 28%, rgba(128, 98, 43, 0.13) 0%, transparent 100%),
+        /* Smaller tight foxing dots */
+        radial-gradient(circle 5px  at 51% 9%,  rgba(120, 88, 35, 0.22) 0%, transparent 100%),
+        radial-gradient(circle 7px  at 4%  42%, rgba(125, 92, 38, 0.20) 0%, transparent 100%),
+        radial-gradient(circle 4px  at 78% 58%, rgba(118, 86, 33, 0.18) 0%, transparent 100%),
+        radial-gradient(circle 6px  at 29% 20%, rgba(122, 90, 36, 0.21) 0%, transparent 100%),
+        radial-gradient(circle 8px  at 63% 94%, rgba(128, 95, 40, 0.17) 0%, transparent 100%),
+        radial-gradient(circle 5px  at 95% 68%, rgba(116, 84, 32, 0.19) 0%, transparent 100%),
+        radial-gradient(circle 4px  at 46% 52%, rgba(120, 88, 35, 0.16) 0%, transparent 100%),
+        radial-gradient(circle 6px  at 12% 30%, rgba(124, 92, 37, 0.18) 0%, transparent 100%),
+        radial-gradient(circle 7px  at 83% 10%, rgba(130, 98, 42, 0.15) 0%, transparent 100%),
+        radial-gradient(circle 5px  at 70% 80%, rgba(118, 86, 34, 0.17) 0%, transparent 100%);
+    background-size: 100% 100%;
+}
+
+/* Additional uneven stain layer — strong vignette simulates paper edges lifting into shadow */
+.parchment-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    /* Inset box-shadow: the paper's rim is in deeper shadow — the classic "floating paper" cue */
+    box-shadow: inset 0 0 160px rgba(38, 22, 6, 0.48);
+    background:
+        /* Soft corner darkening — corners curl furthest from light */
+        radial-gradient(ellipse 45% 45% at 0%   0%,   rgba(38, 22, 6, 0.22) 0%, transparent 100%),
+        radial-gradient(ellipse 45% 45% at 100% 0%,   rgba(38, 22, 6, 0.18) 0%, transparent 100%),
+        radial-gradient(ellipse 45% 45% at 100% 100%, rgba(38, 22, 6, 0.26) 0%, transparent 100%),
+        radial-gradient(ellipse 45% 45% at 0%   100%, rgba(38, 22, 6, 0.22) 0%, transparent 100%),
+        /* Very faint warm surface micro-relief — paper is subtly convex at centre */
+        radial-gradient(ellipse 55% 55% at 50% 44%, rgba(255, 248, 220, 0.08) 0%, transparent 100%);
+}
+
+/* ============================================
+   CHART BACKGROUND
+   ============================================ */
+
+.chart-bg {
+    display: none;
+}
+
+/* ============================================
+   DECORATIVE ELEMENTS — Compass at 85% opacity
+   ============================================ */
+
+.compass-rose {
+    position: fixed;
+    width: 340px;
+    height: 340px;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+    color: #5D4037;
+    mix-blend-mode: multiply;
+}
+
+.compass-rose.top-right {
+    top: -55px;
+    right: -55px;
+    animation: gentle-rotate 192s linear infinite;
+}
+
+.compass-lines {
+    stroke: currentColor;
+}
+
+@keyframes gentle-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3.5rem;
+    mix-blend-mode: multiply;
+    background: linear-gradient(to bottom, rgba(245, 240, 232, 0.92) 30%, rgba(245, 240, 232, 0.5) 70%, transparent);
+    border-bottom: 1px solid rgba(93, 64, 55, 0.06);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: 0.9px;
+}
+
+.ship-icon {
+    width: 30px;
+    height: 30px;
+    color: var(--ink-primary);
+    opacity: 0.85;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.8rem;
+}
+
+.nav-link {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--ink-secondary);
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.4s ease;
+    letter-spacing: 0.9px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--ink-primary);
+    opacity: 0.85;
+    transition: width 0.4s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--ink-primary);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ============================================
+   MAIN CONTENT — Physical Paper with Double Shadow
+   ============================================ */
+
+.content {
+    max-width: 1080px;
+    margin: 1.5rem auto;
+    padding: 3.5rem 4.5rem 8rem;
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: multiply;
+    /* Warmer, slightly more opaque — the "writing area" of the parchment */
+    background: rgba(248, 238, 210, 0.52);
+    /* Layered shadows simulate the paper as a physical slab floating above the desk */
+    box-shadow:
+        /* Surface relief: light rakes across from upper-left, leaving a warm highlight edge */
+        inset  4px  6px 24px rgba(255, 250, 222, 0.58),
+        inset -3px -4px 18px rgba(50, 30, 8, 0.10),
+        /* Primary floating shadow — soft and large */
+        0 35px 100px rgba(42, 26, 6, 0.42),
+        /* Mid shadow — adds depth dimensionality */
+        0 14px  42px rgba(42, 26, 6, 0.24),
+        /* Contact shadow — tightest, at base of paper */
+        0  5px  16px rgba(42, 26, 6, 0.16),
+        /* Slight directional offset — paper lit from upper-left casts shadow down-right */
+        10px 14px 48px rgba(42, 26, 6, 0.18);
+}
+
+.section {
+    display: none;
+    animation: fade-in 0.9s ease-out;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.section-title {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 2.3rem;
+    font-weight: 400;
+    color: var(--ink-primary);
+    margin-bottom: 1.2rem;
+    letter-spacing: 3.5px;
+}
+
+.section-subtitle {
+    font-style: italic;
+    color: var(--ink-secondary);
+    font-size: 1.08rem;
+    margin-top: 1.2rem;
+    letter-spacing: 0.035em;
+}
+
+.ornament-line {
+    width: 160px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(93, 64, 55, 0.25), transparent);
+    margin: 0 auto;
+    position: relative;
+}
+
+.ornament-line::before {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    padding: 0 14px;
+    color: var(--accent-gold);
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+/* ============================================
+   MANUSCRIPT BLOCKS — Organic Feel
+   ============================================ */
+
+.manuscript-block {
+    background: rgba(252, 244, 220, 0.45);
+    /* Faint hand-drawn style border - very low opacity sepia */
+    border: 1px solid rgba(58, 32, 16, 0.16);
+    border-radius: 2px;
+    padding: 2.4rem;
+    position: relative;
+    /* Surface relief on each block — micro-shadow suggests slight paper warp */
+    box-shadow:
+        inset  2px  3px 14px rgba(255, 248, 215, 0.45),
+        inset -2px -2px 10px rgba(48, 28, 8, 0.06),
+        10px 10px 45px rgba(42, 26, 6, 0.06),
+        -4px -4px 22px rgba(42, 26, 6, 0.03);
+}
+
+/* ============================================
+   ABOUT ME
+   ============================================ */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+}
+
+.about-intro p {
+    margin-bottom: 2.4rem;
+    text-align: justify;
+    font-size: 1.14rem;
+    line-height: 2;
+    letter-spacing: 0.025em;
+    color: var(--ink-primary);
+}
+
+.drop-cap::first-letter {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 4.6rem;
+    float: left;
+    line-height: 0.82;
+    padding-right: 0.75rem;
+    padding-top: 0.1rem;
+    color: var(--ink-primary);
+}
+
+.signature {
+    font-family: 'Homemade Apple', cursive;
+    font-size: 1.2rem;
+    color: var(--ink-secondary);
+    margin-top: 2.8rem;
+    text-align: right;
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+
+.contact-section {
+    margin-top: 3rem;
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(58, 32, 16, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.contact-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    opacity: 0.8;
+    letter-spacing: 1.5px;
+}
+
+.email-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink-primary);
+    transition: all 0.3s ease;
+}
+
+.email-link:hover {
+    color: var(--accent-gold);
+    transform: translateY(-2px);
+}
+
+.email-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--ink-primary);
+    opacity: 0.85;
+}
+
+/* ============================================
+   TAROT CARD
+   ============================================ */
+
+.tarot-area {
+    text-align: center;
+}
+
+.tarot-title {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 1.25rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.6rem;
+    letter-spacing: 1.8px;
+}
+
+.tarot-subtitle {
+    font-style: italic;
+    color: var(--ink-secondary);
+    font-size: 0.93rem;
+    margin-bottom: 2.4rem;
+    letter-spacing: 0.025em;
+}
+
+.tarot-stage {
+    perspective: 1000px;
+    margin-bottom: 2rem;
+}
+
+.tarot-card {
+    width: 280px;
+    height: 420px;
+    margin: 0 auto 2rem;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.tarot-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.tarot-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Double shadow for card physicality */
+    box-shadow:
+        inset 0 0 20px rgba(93, 64, 55, 0.03),
+        6px 6px 30px rgba(93, 64, 55, 0.06),
+        -3px -3px 15px rgba(93, 64, 55, 0.03);
+}
+
+.tarot-back {
+    background: linear-gradient(150deg, #e8e2d8 0%, #ddd6cc 60%, #d4ccc0 100%);
+    border: 1px solid rgba(93, 64, 55, 0.14);
+    color: var(--ink-secondary);
+    z-index: 1;
+}
+
+.tarot-back svg {
+    width: 90%;
+    height: 90%;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.card-back-text {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 24px;
+    fill: currentColor;
+}
+
+.tarot-front {
+    background: linear-gradient(150deg, #f0eae0 0%, #e5ddd4 60%, #dbd4c8 100%);
+    border: 1px solid rgba(93, 64, 55, 0.16);
+    transform: rotateY(180deg);
+    padding: 1.5rem;
+    color: var(--ink-primary);
+    box-shadow:
+        inset 0 0 20px rgba(93, 64, 55, 0.03),
+        6px 6px 30px rgba(93, 64, 55, 0.06),
+        -3px -3px 15px rgba(93, 64, 55, 0.03);
+}
+
+.tarot-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.tarot-icon {
+    font-size: 2.2rem;
+    color: var(--accent-gold);
+    opacity: 0.85;
+}
+
+.tarot-label {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.45;
+    letter-spacing: 0.6px;
+}
+
+.tarot-desc {
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    text-align: center;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   TAROT CARD FULL DISPLAY — Elegant Quote Style
+   ============================================ */
+
+.tarot-card-full {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.6rem 1rem 1rem;
+    height: 100%;
+    justify-content: flex-start;
+}
+
+.tarot-card-header {
+    text-align: center;
+}
+
+.tarot-name {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    margin-top: -0.2rem;
+}
+
+.tarot-meaning {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--ink-secondary);
+    font-style: italic;
+    text-align: center;
+    opacity: 0.9;
+    max-width: 240px;
+    line-height: 1.3;
+    margin-top: 0.2rem;
+}
+
+.tarot-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(135, 101, 42, 0.4), transparent);
+    margin: 0.3rem 0;
+}
+
+.tarot-story {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--ink-primary);
+    text-align: center;
+    max-width: 250px;
+    max-height: 95px;
+    overflow-y: auto;
+    padding: 0 0.5rem;
+    margin-top: 0.2rem;
+}
+
+.tarot-illustration-area {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-bottom: 0.2rem;
+    margin-top: -0.8rem;
+}
+
+.tarot-illustration {
+    width: 110px;
+    height: 154px;
+    color: var(--ink-primary);
+    opacity: 0.85;
+}
+
+.draw-button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #f5f0e8;
+    background: var(--ink-primary);
+    border: 1px solid rgba(93, 64, 55, 0.25);
+    border-radius: 2px;
+    padding: 0.8rem 2.2rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 1.3px;
+    opacity: 0.85;
+    /* Soft physical shadow */
+    box-shadow:
+        0 8px 25px rgba(93, 64, 55, 0.1),
+        0 4px 12px rgba(93, 64, 55, 0.06);
+}
+
+.draw-button:hover {
+    background: #4e342e;
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 30px rgba(93, 64, 55, 0.12),
+        0 5px 15px rgba(93, 64, 55, 0.08);
+}
+
+.draw-button:active {
+    transform: translateY(0);
+}
+
+.deck-hint {
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    font-style: italic;
+    letter-spacing: 0.025em;
+}
+
+.deck-count {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+/* ============================================
+   GALLERY
+   ============================================ */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2rem;
+}
+
+.gallery-item {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 15px 40px rgba(93, 64, 55, 0.06),
+        0 6px 15px rgba(93, 64, 55, 0.03);
+}
+
+.item-type {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 0.7rem;
+    opacity: 0.85;
+}
+
+.item-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+    color: var(--ink-primary);
+    letter-spacing: 0.6px;
+}
+
+.item-desc {
+    font-size: 0.98rem;
+    color: var(--ink-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+    letter-spacing: 0.022em;
+}
+
+.item-link {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s ease;
+    display: inline-block;
+    letter-spacing: 0.6px;
+}
+
+.item-link:hover {
+    border-bottom-color: rgba(93, 64, 55, 0.3);
+}
+
+.tool-item {
+    background: rgba(250, 246, 238, 0.5);
+}
+
+/* ============================================
+   INSPIRATION NOTES
+   ============================================ */
+
+.inspiration-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Book Filter */
+.book-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    padding: 0 1rem;
+}
+
+.filter-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    background: rgba(252, 244, 220, 0.4);
+    border: 1px solid rgba(58, 32, 16, 0.12);
+    border-radius: 2px;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.6px;
+}
+
+.filter-btn:hover {
+    background: rgba(252, 244, 220, 0.6);
+    border-color: rgba(58, 32, 16, 0.2);
+}
+
+.filter-btn.active {
+    background: var(--ink-primary);
+    color: #f5f0e8;
+    border-color: var(--ink-primary);
+}
+
+/* Note Card Enhancements */
+.note-card {
+    position: relative;
+}
+
+.note-book {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.8px;
+    opacity: 0.9;
+}
+
+.note-chapter {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+    font-style: italic;
+    margin-top: 0.8rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(58, 32, 16, 0.08);
+    opacity: 0.7;
+}
+
+/* Reading Notes - Elegant Text Card */
+.reading-notes {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.reading-card {
+    background: rgba(252, 248, 240, 0.7);
+    border: 1px solid rgba(58, 32, 16, 0.12);
+    border-radius: 3px;
+    padding: 3rem 3.5rem;
+    max-width: 480px;
+    text-align: center;
+    box-shadow:
+        inset 3px 3px 20px rgba(255, 250, 240, 0.5),
+        inset -2px -2px 15px rgba(40, 25, 15, 0.08),
+        12px 12px 40px rgba(40, 25, 15, 0.1);
+    transform: rotate(-0.5deg);
+}
+
+.reading-date {
+    margin-bottom: 1.5rem;
+}
+
+.date-number {
+    display: block;
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 5rem;
+    font-weight: 400;
+    color: var(--ink-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0.85;
+}
+
+.date-month {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--ink-primary);
+    margin-bottom: 0.3rem;
+}
+
+.date-weekday {
+    display: block;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    letter-spacing: 2px;
+}
+
+.reading-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(58, 32, 16, 0.25), transparent);
+    margin: 1.5rem auto;
+}
+
+.reading-pathway {
+    margin: 2rem 0;
+}
+
+.pathway-intro {
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.02em;
+}
+
+.pathway-steps {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--ink-primary);
+    line-height: 1.6;
+}
+
+.pathway-steps em {
+    font-style: italic;
+    font-weight: 600;
+}
+
+.reading-quote {
+    margin: 2.5rem 0;
+    position: relative;
+}
+
+.quote-mark {
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    color: var(--ink-primary);
+    opacity: 0.15;
+    line-height: 1;
+    display: block;
+    margin-bottom: -1rem;
+}
+
+.reading-quote blockquote {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    margin: 0;
+}
+
+.reading-source {
+    margin: 2rem 0 1.5rem;
+}
+
+.book-title {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--ink-primary);
+    margin-bottom: 0.3rem;
+}
+
+.book-author {
+    display: block;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    letter-spacing: 1px;
+}
+
+.reading-footer {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: var(--ink-secondary);
+    opacity: 0.6;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(58, 32, 16, 0.08);
+}
+
+.note-card {
+    background: rgba(252, 244, 220, 0.46);
+    border: 1px solid rgba(58, 32, 16, 0.12);
+    border-radius: 2px;
+    padding: 1.7rem;
+    position: relative;
+    transform: rotate(var(--rotate, -1deg));
+    /* Each note-card has its own micro surface relief */
+    box-shadow:
+        inset  2px  2px 12px rgba(255, 248, 215, 0.40),
+        inset -1px -2px  8px rgba(48, 28, 8, 0.05),
+        8px 8px 28px rgba(42, 26, 6, 0.05),
+        -3px -3px 14px rgba(42, 26, 6, 0.03);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.note-card:nth-child(2) { --rotate: 1.5deg; }
+.note-card:nth-child(3) { --rotate: -0.5deg; }
+.note-card:nth-child(4) { --rotate: 2deg; }
+.note-card:nth-child(5) { --rotate: -1.2deg; }
+.note-card:nth-child(6) { --rotate: 0.8deg; }
+
+.note-card:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow:
+        inset 0 0 20px rgba(93, 64, 55, 0.02),
+        8px 8px 30px rgba(93, 64, 55, 0.04),
+        -4px -4px 15px rgba(93, 64, 55, 0.02);
+    z-index: 10;
+}
+
+.note-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 12px,
+        rgba(93, 64, 55, 0.04) 12px,
+        rgba(93, 64, 55, 0.04) 22px
+    );
+}
+
+.note-date {
+    font-family: 'Homemade Apple', cursive;
+    font-size: 0.82rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.85rem;
+}
+
+.note-text {
+    font-size: 1rem;
+    line-height: 1.95;
+    color: var(--ink-primary);
+    font-style: italic;
+    letter-spacing: 0.022em;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(38, 22, 6, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    width: 100%;
+    position: relative;
+    transform: translateY(20px) scale(0.98);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 2.5rem;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--ink-primary);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    opacity: 1;
+}
+
+.modal-body h2 {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink-primary);
+}
+
+.modal-body .modal-meta {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.modal-body p {
+    line-height: 2;
+    margin-bottom: 1.2rem;
+    text-align: justify;
+}
+
+/* Tool Styles within Modal */
+.idea-forge-tool {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.forge-concepts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.forge-concept {
+    background: rgba(252, 244, 220, 0.6);
+    border: 1px solid rgba(58, 32, 16, 0.12);
+    padding: 1rem 1.5rem;
+    border-radius: 2px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    min-width: 140px;
+    transition: all 0.3s ease;
+}
+
+.forge-concept.sparking {
+    animation: spark-flash 0.4s ease;
+}
+
+@keyframes spark-flash {
+    0%, 100% { background: rgba(252, 244, 220, 0.6); }
+    50% { background: rgba(255, 235, 180, 0.8); transform: scale(1.02); }
+}
+
+.forge-plus {
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    opacity: 0.7;
+}
+
+.forge-equals {
+    font-size: 1.5rem;
+    color: var(--ink-primary);
+    opacity: 0.5;
+}
+
+.forge-result {
+    background: rgba(248, 238, 210, 0.8);
+    border: 1px solid rgba(135, 101, 42, 0.3);
+    padding: 1.2rem 2rem;
+    border-radius: 2px;
+    font-style: italic;
+    min-width: 200px;
+    margin-top: 1rem;
+}
+
+.forge-button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: #f5f0e8;
+    background: var(--ink-primary);
+    border: 1px solid rgba(93, 64, 55, 0.25);
+    border-radius: 2px;
+    padding: 0.7rem 1.8rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    margin-top: 1.5rem;
+}
+
+.forge-button:hover {
+    background: #4e342e;
+    transform: translateY(-2px);
+}
+
+/* Chrono Mapper */
+.chrono-mapper-tool {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.chrono-circles {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.chrono-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(252, 244, 220, 0.5);
+    border: 1px solid rgba(58, 32, 16, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.chrono-circle svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+}
+
+.chrono-circle circle {
+    fill: none;
+    stroke: rgba(135, 101, 42, 0.2);
+    stroke-width: 4;
+}
+
+.chrono-circle .progress {
+    stroke: var(--accent-gold);
+    stroke-dasharray: 377;
+    stroke-dashoffset: 377;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.chrono-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    margin-top: 0.5rem;
+}
+
+.chrono-value {
+    font-size: 1.8rem;
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+.chrono-hint {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+    .modal-content {
+        padding: 1.8rem;
+        max-height: 90vh;
+    }
+
+    .forge-concepts {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .forge-plus, .forge-equals {
+        transform: rotate(90deg);
+    }
+
+    .chrono-circles {
+        gap: 1rem;
+    }
+
+    .chrono-circle {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.site-footer {
+    text-align: center;
+    padding: 3.5rem;
+    color: var(--ink-secondary);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(93, 64, 55, 0.08);
+    margin-top: 2.5rem;
+    letter-spacing: 0.035em;
+    mix-blend-mode: multiply;
+}
+
+.footer-ornament {
+    font-size: 1rem;
+    margin-bottom: 0.9rem;
+    color: var(--accent-gold);
+    opacity: 0.85;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.8rem;
+    }
+
+    .gallery-grid,
+    .inspiration-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .compass-rose.top-right {
+        width: 220px;
+        height: 220px;
+        top: -40px;
+        right: -40px;
+    }
+
+    .main-nav {
+        padding: 1.2rem 2rem;
+    }
+
+    .content {
+        margin: 1rem auto;
+        padding: 2.5rem 2.5rem 5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-nav {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.1rem;
+    }
+
+    .content {
+        margin: 0.5rem auto;
+        padding: 1.5rem 1.5rem 4rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .gallery-grid,
+    .inspiration-board {
+        grid-template-columns: 1fr;
+    }
+
+        .tarot-card {
+        width: 260px;
+        height: 400px;
+    }
+
+    .tarot-illustration {
+        width: 100px;
+        height: 140px;
+    }
+
+    .tarot-illustration-area {
+        height: 130px;
+    }
+
+    .tarot-name {
+        font-size: 1.35rem;
+    }
+
+    .tarot-meaning {
+        font-size: 1rem;
+    }
+
+    .tarot-story {
+        font-size: 0.9rem;
+    }
+
+    .drop-cap::first-letter {
+        font-size: 3.8rem;
+    }
+}
+
+/* ============================================
+   READING CARDS - Image Layout Reproduction
+   ============================================ */
+
+.reading-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.reading-card {
+    background: rgba(252, 248, 240, 0.7);
+    border: 1px solid rgba(58, 32, 16, 0.12);
+    border-radius: 3px;
+    padding: 3rem 3.5rem;
+    max-width: 480px;
+    text-align: center;
+    box-shadow:
+        inset 3px 3px 20px rgba(255, 250, 240, 0.5),
+        inset -2px -2px 15px rgba(40, 25, 15, 0.08),
+        12px 12px 40px rgba(40, 25, 15, 0.1);
+    transform: rotate(var(--rotate, -0.5deg));
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.reading-card:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow:
+        inset 3px 3px 25px rgba(255, 250, 240, 0.6),
+        inset -2px -2px 20px rgba(40, 25, 15, 0.1),
+        15px 15px 50px rgba(40, 25, 15, 0.15);
+}
+
+/* Date Section */
+.reading-date {
+    margin-bottom: 1.5rem;
+}
+
+.date-number {
+    display: block;
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 5rem;
+    font-weight: 400;
+    color: var(--ink-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0.85;
+}
+
+.date-month {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--ink-primary);
+    margin-bottom: 0.3rem;
+}
+
+.date-weekday {
+    display: block;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    letter-spacing: 2px;
+}
+
+/* Divider */
+.reading-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(58, 32, 16, 0.25), transparent);
+    margin: 1.5rem auto;
+}
+
+/* Pathway Section */
+.reading-pathway {
+    margin: 2rem 0;
+}
+
+.pathway-intro {
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.02em;
+}
+
+.pathway-steps {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--ink-primary);
+    line-height: 1.6;
+}
+
+.pathway-steps em {
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Quote Section */
+.reading-quote {
+    margin: 2.5rem 0;
+    position: relative;
+}
+
+.quote-mark {
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    color: var(--ink-primary);
+    opacity: 0.15;
+    line-height: 1;
+    display: block;
+    margin-bottom: -1rem;
+}
+
+.reading-quote blockquote {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    margin: 0;
+}
+
+/* Source */
+.reading-source {
+    margin: 2rem 0 1.5rem;
+}
+
+.book-title {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--ink-primary);
+    margin-bottom: 0.3rem;
+}
+
+.book-author {
+    display: block;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    letter-spacing: 1px;
+}
+
+/* Footer */
+.reading-footer {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: var(--ink-secondary);
+    opacity: 0.6;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(58, 32, 16, 0.08);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .reading-card {
+        padding: 2rem 2.5rem;
+    }
+
+    .date-number {
+        font-size: 4rem;
+    }
+
+    .reading-quote blockquote {
+        font-size: 1.05rem;
+    }
+}

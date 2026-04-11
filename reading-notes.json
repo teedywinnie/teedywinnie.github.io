@@ -1,0 +1,67 @@
+{
+  "books": [
+    {
+      "id": "book-1",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "notes": [
+        {
+          "date": "Jan 15",
+          "content": "You do not rise to the level of your goals. You fall to the level of your systems.",
+          "chapter": "Chapter 1"
+        },
+        {
+          "date": "Jan 18",
+          "content": "Every action you take is a vote for the type of person you wish to become.",
+          "chapter": "Chapter 2"
+        }
+      ]
+    },
+    {
+      "id": "book-2",
+      "title": "The Almanack of Naval Ravikant",
+      "author": "Eric Jorgenson",
+      "notes": [
+        {
+          "date": "Feb 03",
+          "content": "Play iterated games. All the returns in life, whether in wealth, relationships, or knowledge, come from compound interest.",
+          "chapter": "Building Wealth"
+        },
+        {
+          "date": "Feb 05",
+          "content": "Learn to sell. Learn to build. If you can do both, you will be unstoppable.",
+          "chapter": "Building Wealth"
+        }
+      ]
+    },
+    {
+      "id": "book-3",
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "notes": [
+        {
+          "date": "Mar 10",
+          "content": "Nothing in life is as important as you think it is, while you are thinking about it.",
+          "chapter": "Focusing Illusion"
+        },
+        {
+          "date": "Mar 12",
+          "content": "The mind is a machine for jumping to conclusions.",
+          "chapter": "Heuristics"
+        }
+      ]
+    },
+    {
+      "id": "book-4",
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "notes": [
+        {
+          "date": "Apr 08",
+          "content": "History is something that very few people have been doing while everyone else was ploughing fields and carrying water buckets.",
+          "chapter": "The Unification of Humankind"
+        }
+      ]
+    }
+  ]
+}
